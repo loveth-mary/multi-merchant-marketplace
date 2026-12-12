@@ -1,0 +1,278 @@
+<section class="mb-4"><h1 class="fw-bold"><%= title %></h1>
+
+<p class="text-muted">
+    Discover products from different merchants.
+</p>
+
+</section><div class="row g-4"><% if (products.length === 0) { %>
+
+    <div class="col-12">
+
+        <div class="alert alert-info">
+
+            <% if (searchQuery) { %>
+
+                No products found for "<%= searchQuery %>".
+                Try another search.
+
+            <% } else { %>
+
+                No products are available yet. Check back soon!
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+<% } else { %>
+
+
+    <% products.forEach(product => { %>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+
+            <div class="card h-100 shadow-sm">
+
+                <!-- Product Images -->
+
+                <% if (product.images && product.images.length > 1) { %>
+
+                    <div
+                        id="productCarousel-<%= product._id %>"
+                        class="carousel slide"
+                        data-bs-ride="false"
+                    >
+
+                        <div class="carousel-inner">
+
+                            <% product.images.forEach((image, index) => { %>
+
+                                <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+
+                                    <img
+                                        src="<%= image %>"
+                                        class="d-block w-100"
+                                        alt="<%= product.name %> photograph <%= index + 1 %>"
+                                        style="width: 100%; height: 220px; object-fit: contain; background-color: #f8f9fa;"
+                                    >
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                        <button
+                            class="carousel-control-prev"
+                            type="button"
+                            data-bs-target="#productCarousel-<%= product._id %>"
+                            data-bs-slide="prev"
+                        >
+
+                            <span class="carousel-control-prev-icon"></span>
+                            <span class="visually-hidden">Previous</span>
+
+                        </button>
+
+                        <button
+                            class="carousel-control-next"
+                            type="button"
+                            data-bs-target="#productCarousel-<%= product._id %>"
+                            data-bs-slide="next"
+                        >
+
+                            <span class="carousel-control-next-icon"></span>
+                            <span class="visually-hidden">Next</span>
+
+                        </button>
+
+                    </div>
+
+
+                <% } else if (product.images && product.images.length === 1) { %>
+
+                    <img
+                        src="<%= product.images[0] %>"
+                        class="card-img-top"
+                        alt="<%= product.name %>"
+                        style="width: 100%; height: 220px; object-fit: contain; background-color: #f8f9fa;"
+                    >
+
+
+                <% } else { %>
+
+                    <div
+                        class="bg-light d-flex align-items-center justify-content-center"
+                        style="width: 100%; height: 220px;"
+                    >
+
+                        <span class="text-muted">
+                            No image available
+                        </span>
+
+                    </div>
+
+                <% } %>
+
+
+                <!-- Product Information -->
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title">
+                        <%= product.name %>
+                    </h5>
+
+                    <p class="text-muted small mb-2">
+                        <%= product.category %>
+                    </p>
+
+                    <p class="card-text">
+                        <%= product.description %>
+                    </p>
+
+                    <h5 class="fw-bold">
+                        ₦<%= Number(product.price).toLocaleString('en-NG') %>
+                    </h5>
+
+
+                    <!-- Stock Availability -->
+
+                    <%
+                        const alreadyInCart =
+                            (typeof cartQuantities !== 'undefined' &&
+                            cartQuantities[product._id.toString()])
+                                ? cartQuantities[product._id.toString()]
+                                : 0;
+
+                        const remainingToAdd = Math.max(
+                            0,
+                            product.stock - alreadyInCart
+                        );
+                    %>
+
+
+                    <% if (product.stock < 1) { %>
+
+                        <p class="mb-2">
+                            <span class="badge bg-danger">
+                                OUT OF STOCK
+                            </span>
+                        </p>
+
+                    <% } else if (remainingToAdd === 0) { %>
+
+                        <p class="text-warning small mb-2">
+                            You've added all available stock to your basket.
+                        </p>
+
+                    <% } else { %>
+
+                        <p class="small mb-2">
+                            Available to add:
+
+                            <strong class="text-success">
+                                <%= remainingToAdd %>
+                            </strong>
+                        </p>
+
+                    <% } %>
+
+
+                    <p class="text-muted small mb-0">
+
+                        Sold by:
+
+                        <%= product.merchant
+                            ? product.merchant.storeName
+                            : 'Marketplace seller' %>
+
+                    </p>
+
+
+                    <!-- View Product -->
+
+                    <a
+                        href="/products/<%= product._id %>"
+                        class="btn btn-outline-dark btn-sm w-100 mt-3"
+                    >
+                        View Product
+                    </a>
+
+
+                    <!-- Add to Cart -->
+
+                    <form
+                        action="/cart/add/<%= product._id %>"
+                        method="POST"
+                        class="mt-2"
+                    >
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark btn-sm w-100"
+                            <%= remainingToAdd < 1 ? 'disabled' : '' %>
+                        >
+
+                            <%= product.stock < 1
+                                ? 'Out of Stock'
+                                : remainingToAdd === 0
+                                    ? 'Maximum Quantity Added'
+                                    : '🛒 Add to Cart' %>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Wishlist -->
+
+                    <% if (
+                        typeof user !== 'undefined' &&
+                        user &&
+                        user.role === 'customer'
+                    ) { %>
+
+                        <% const isInWishlist =
+                            wishlistProductIds.includes(
+                                product._id.toString()
+                            ); %>
+
+
+                        <form
+                            action="/users/wishlist/<%= product._id %>"
+                            method="POST"
+                            class="mt-2"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn <%= isInWishlist
+                                    ? 'btn-outline-danger'
+                                    : 'btn-outline-dark' %> btn-sm w-100"
+                            >
+
+                                <%= isInWishlist
+                                    ? '♥️ Remove from Wishlist'
+                                    : '♡ Add to Wishlist' %>
+
+                            </button>
+
+                        </form>
+
+                    <% } %>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+
+<% } %>
+
+</div>

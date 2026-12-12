@@ -1,0 +1,127 @@
+<%- include('partials/sidebar') %>
+
+<div class="admin-content">
+
+    <h1 class="fw-bold">Product Management</h1>
+
+    <p class="text-muted">
+        Review and manage products listed on the marketplace.
+    </p>
+
+    <form action="/admin/products" method="GET" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="search"
+                name="q"
+                value="<%= search %>"
+                class="form-control"
+                placeholder="Search products..."
+            >
+
+            <button class="btn btn-dark">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="admin-stat-card">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Merchant</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% products.forEach(product => { %>
+
+                        <tr>
+
+                            <td><%= product.name %></td>
+
+                            <td>
+                                <%= product.merchant ? product.merchant.storeName : 'Unavailable' %>
+                            </td>
+
+                            <td><%= product.category %></td>
+
+                            <td>
+                                ₦<%= Number(product.price).toLocaleString('en-NG') %>
+                            </td>
+
+                            <td><%= product.stock %></td>
+
+                            <td>
+
+                                <span class="badge <%= product.isActive ? 'bg-success' : 'bg-danger' %>">
+                                    <%= product.isActive ? 'Active' : 'Inactive' %>
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <form
+                                    action="/admin/products/<%= product._id %>/toggle"
+                                    method="POST"
+                                    class="mb-1"
+                                >
+
+                                    <button class="btn btn-sm btn-outline-dark">
+                                        <%= product.isActive ? 'Deactivate' : 'Activate' %>
+                                    </button>
+
+                                </form>
+
+                                <form
+                                    action="/admin/products/<%= product._id %>/delete"
+                                    method="POST"
+                                    onsubmit="return confirm('Permanently delete this product?')"
+                                >
+
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                    <% if (products.length === 0) { %>
+
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No products found.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

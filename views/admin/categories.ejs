@@ -1,0 +1,156 @@
+<%- include('partials/sidebar') %>
+
+<div class="admin-content">
+
+    <h1 class="fw-bold">Category Management</h1>
+
+    <p class="text-muted">
+        Add and manage the categories available to marketplace merchants.
+    </p>
+
+    <div class="admin-stat-card mb-4">
+
+        <h5 class="fw-bold mb-3">Add New Category</h5>
+
+        <form action="/admin/categories/add" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Category Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="e.g. Sports & Fitness"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    class="form-control"
+                    rows="2"
+                ></textarea>
+
+            </div>
+
+            <button class="btn btn-dark">
+                Add Category
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="admin-stat-card">
+
+        <h5 class="fw-bold mb-3">
+            Existing Categories
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% categories.forEach(category => { %>
+
+                        <tr>
+
+                            <td>
+
+                                <form
+                                    action="/admin/categories/<%= category._id %>/edit"
+                                    method="POST"
+                                >
+
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        value="<%= category.name %>"
+                                        class="form-control mb-2"
+                                        required
+                                    >
+
+                                    <textarea
+                                        name="description"
+                                        class="form-control"
+                                        rows="2"
+                                    ><%= category.description %></textarea>
+
+                                    <button class="btn btn-sm btn-outline-primary mt-2">
+                                        Save Changes
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <td>
+                                <%= category.description || '-' %>
+                            </td>
+
+                            <td>
+                                <%= new Date(category.createdAt).toLocaleDateString() %>
+                            </td>
+
+                            <td>
+
+                                <form
+                                    action="/admin/categories/<%= category._id %>/delete"
+                                    method="POST"
+                                    onsubmit="return confirm('Delete this category?')"
+                                >
+
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                    <% if (categories.length === 0) { %>
+
+                        <tr>
+                            <td colspan="4">
+                                No categories have been created.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

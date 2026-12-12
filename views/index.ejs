@@ -1,0 +1,255 @@
+<!-- Hero Section -->
+<section class="hero-section bg-dark text-white rounded-4 mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold">Welcome to Our Marketplace</h1>
+            <p class="lead">
+                Discover amazing products from different merchants,
+                all in one place.
+            </p>
+            <a href="/products" class="btn btn-light btn-lg mt-3">
+                Explore Products
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="mb-5">
+    <h2 class="mb-4">Explore Categories</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <a href="/products?category=Electronics"
+                class="text-decoration-none text-dark">
+                <div class="card h-100 text-center p-3">
+                    <h5>Electronics</h5>
+                    <p>Discover electronic gadgets.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/products?category=Fashion"
+                class="text-decoration-none text-dark">
+                <div class="card h-100 text-center p-3">
+                    <h5>Fashion</h5>
+                    <p>Explore clothing and accessories.</p>
+                </div>
+            </a>
+        </div>
+
+    </section>
+
+<!-- Featured Products Section -->
+<section class="mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Featured Products</h2>
+            <p class="text-muted mb-0">
+                Discover products promoted by our merchants.
+            </p>
+        </div>
+
+        <% if (featuredProducts.length > 0) { %>
+            <div class="d-flex gap-2">
+                <button
+                    type="button"
+                    class="btn btn-outline-dark"
+                    id="previousFeatured"
+                    aria-label="Previous featured products"
+                >
+                    &#8592;
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-outline-dark"
+                    id="nextFeatured"
+                    aria-label="Next featured products"
+                >
+                    &#8594;
+                </button>
+            </div>
+        <% } %>
+    </div>
+
+    <% if (featuredProducts.length === 0) { %>
+
+        <div class="alert alert-info">
+            No featured products available at the moment.
+        </div>
+
+    <% } else { %>
+
+        <div class="featured-products-container" id="featuredProducts">
+
+            <% featuredProducts.forEach(product => { %>
+
+                <div class="featured-product-card">
+
+                    <div class="card shadow-sm h-100">
+
+                        <% if (product.images && product.images.length > 0) { %>
+
+                            <img
+                                src="<%= product.images[0] %>"
+                                alt="<%= product.name %>"
+                                style="width: 100%; height: 220px; object-fit: contain; background-color: #f8f9fa;"
+                            >
+
+                        <% } else { %>
+
+                            <div
+                                class="bg-light d-flex align-items-center justify-content-center"
+                                style="height: 220px;"
+                            >
+                                <span class="text-muted">
+                                    No image available
+                                </span>
+                            </div>
+
+                        <% } %>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <span class="badge bg-warning text-dark mb-2">
+                                Featured
+                            </span>
+
+                            <h5 class="fw-bold">
+                                <%= product.name %>
+                            </h5>
+
+                            <p class="text-muted small mb-2">
+                                <%= product.category %>
+                            </p>
+
+                            <p>
+                                <%= product.description %>
+                            </p>
+
+                            <h5 class="fw-bold">
+                                ₦<%= Number(product.price).toLocaleString('en-NG') %>
+                            </h5>
+
+                            <p class="small">
+                                Available Stock: <%= product.stock %>
+                            </p>
+
+                            <p class="text-muted small mt-auto mb-0">
+                                Sold by: <%= product.merchant.storeName %>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<!-- Our Merchants Section -->
+<section class="mb-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Our Merchants</h2>
+        <p class="text-muted">
+            Explore stores and discover products from our merchants.
+        </p>
+    </div>
+
+    <% if (merchants.length === 0) { %>
+
+        <div class="alert alert-info">
+            No merchants have registered yet. Check back soon!
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <% merchants.forEach(merchant => { %>
+
+                <div class="col-md-4 col-lg-3">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <!-- Merchant Logo and Store Name -->
+                            <div class="d-flex align-items-center gap-3 mb-3">
+
+                                <% if (merchant.logo) { %>
+
+                                    <img
+                                        src="<%= merchant.logo %>"
+                                        alt="<%= merchant.storeName %> logo"
+                                        class="merchant-logo"
+                                    >
+
+                                <% } else { %>
+
+                                    <div class="merchant-logo-fallback">
+                                        <%= merchant.storeName.charAt(0).toUpperCase() %>
+                                    </div>
+
+                                <% } %>
+
+                                <h6 class="fw-bold mb-0">
+                                    <%= merchant.storeName %>
+                                </h6>
+
+                            </div>
+
+                            <!-- Store Description -->
+                            <p class="text-muted">
+                                <%= merchant.description || 'Welcome to our store.' %>
+                            </p>
+
+                            <!-- Visit Store -->
+                            <a
+                                href="/merchant/store/<%= merchant._id %>"
+                                class="btn btn-outline-dark mt-auto"
+                            >
+                                Visit Store
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<!-- Merchant Invitation Section -->
+<% if (!user || user.role === 'customer') { %>
+
+    <section class="bg-light rounded-4 p-5 text-center mb-4">
+        <h2>Are You a Merchant?</h2>
+
+        <p>
+            Join our marketplace and introduce your products to more customers.
+        </p>
+
+        <a href="/users/register" class="btn btn-dark">
+            Become a Seller
+        </a>
+    </section>
+
+<% } %>

@@ -1,0 +1,93 @@
+<%- include('partials/sidebar') %>
+
+<div class="admin-content">
+
+    <h1 class="fw-bold">Merchant Management</h1>
+
+    <p class="text-muted">
+        Manage marketplace sellers and their stores.
+    </p>
+
+    <div class="admin-stat-card">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Store</th>
+                        <th>Owner</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% merchants.forEach(merchant => { %>
+
+                        <tr>
+
+                            <td><%= merchant.storeName %></td>
+
+                            <td>
+                                <%= merchant.owner ? merchant.owner.name : 'Unavailable' %>
+                            </td>
+
+                            <td>
+                                <%= merchant.owner ? merchant.owner.email : '-' %>
+                            </td>
+
+                            <td><%= merchant.phone || '-' %></td>
+
+                            <td>
+
+                                <span class="badge <%= merchant.isActive ? 'bg-success' : 'bg-danger' %>">
+                                    <%= merchant.isActive ? 'Active' : 'Inactive' %>
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <form
+                                    action="/admin/merchants/<%= merchant._id %>/toggle"
+                                    method="POST"
+                                >
+
+                                    <button class="btn btn-sm btn-outline-dark">
+
+                                        <%= merchant.isActive ? 'Deactivate Store' : 'Activate Store' %>
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                    <% if (merchants.length === 0) { %>
+
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                No merchants found.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

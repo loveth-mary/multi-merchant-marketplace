@@ -1,0 +1,107 @@
+<%- include('partials/sidebar') %>
+
+<div class="admin-content">
+
+    <h1 class="fw-bold">Order Management</h1>
+
+    <p class="text-muted">
+        Monitor customer orders across all merchants.
+    </p>
+
+    <% if (orders.length === 0) { %>
+
+        <div class="alert alert-info">
+            No orders have been placed yet.
+        </div>
+
+    <% } %>
+
+    <% orders.forEach(order => { %>
+
+        <div class="admin-stat-card mb-4">
+
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                <div>
+
+                    <h5 class="fw-bold">
+                        Order #<%= order._id %>
+                    </h5>
+
+                    <p class="text-muted mb-1">
+                        Customer:
+                        <%= order.user ? order.user.name : 'Unavailable' %>
+                    </p>
+
+                    <p class="text-muted">
+                        <%= new Date(order.createdAt).toLocaleString() %>
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <span class="badge bg-dark">
+                        <%= order.orderStatus %>
+                    </span>
+
+                    <span class="badge bg-secondary">
+                        <%= order.paymentStatus %>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <% order.items.forEach(item => { %>
+
+                <div class="border rounded p-3 mb-2">
+
+                    <h6 class="fw-bold">
+                        <%= item.productName %>
+                    </h6>
+
+                    <p class="mb-1">
+                        Merchant:
+                        <%= item.merchant ? item.merchant.storeName : 'Unavailable' %>
+                    </p>
+
+                    <p class="mb-1">
+                        Quantity: <%= item.quantity %>
+                    </p>
+
+                    <p class="mb-1">
+                        Price: ₦<%= Number(item.price).toLocaleString('en-NG') %>
+                    </p>
+
+                    <p class="mb-0">
+                        Delivery status: <%= item.itemStatus %>
+                    </p>
+
+                    <p class="mb-0">
+                        Payment received:
+                        <%= item.paymentReceived ? 'Yes' : 'No' %>
+                    </p>
+
+                </div>
+
+            <% }) %>
+
+            <hr>
+
+            <h5>
+                Total:
+                ₦<%= Number(order.totalAmount).toLocaleString('en-NG') %>
+            </h5>
+
+            <p class="mb-0">
+                Payment method: <%= order.paymentMethod %>
+            </p>
+
+        </div>
+
+    <% }) %>
+
+</div>

@@ -1,0 +1,215 @@
+<%- include('partials/sidebar') %>
+
+<div class="admin-content">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Dashboard</h1>
+        <p class="text-muted">
+            Overview of your marketplace activities.
+        </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="admin-stat-card">
+                <h6>Total Customers</h6>
+                <h2><%= totalCustomers %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-stat-card">
+                <h6>Total Merchants</h6>
+                <h2><%= totalMerchants %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-stat-card">
+                <h6>Total Products</h6>
+                <h2><%= totalProducts %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-stat-card">
+                <h6>Total Orders</h6>
+                <h2><%= totalOrders %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-stat-card">
+                <h6>Pending Orders</h6>
+                <h2><%= pendingOrders %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-stat-card">
+                <h6>Completed Orders</h6>
+                <h2><%= completedOrders %></h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card mb-4">
+
+        <h5>Marketplace Revenue</h5>
+
+        <h2 class="text-success">
+            ₦<%= Number(totalRevenue).toLocaleString('en-NG') %>
+        </h2>
+
+        <p class="text-muted mb-0">
+            Based on orders marked as paid.
+        </p>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+            <div class="admin-stat-card">
+                <h5>Active Merchants</h5>
+                <h3 class="text-success"><%= activeMerchants %></h3>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="admin-stat-card">
+                <h5>Inactive Merchants</h5>
+                <h3 class="text-danger"><%= inactiveMerchants %></h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card mb-4">
+
+        <h5 class="mb-3">Recent Registrations</h5>
+
+        <div class="table-responsive">
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% recentUsers.forEach(person => { %>
+
+                        <tr>
+                            <td><%= person.name %></td>
+                            <td><%= person.email %></td>
+                            <td><%= person.role %></td>
+
+                            <td>
+                                <%= new Date(person.createdAt).toLocaleDateString() %>
+                            </td>
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card mb-4">
+
+        <h5 class="mb-3">Recent Orders</h5>
+
+        <div class="table-responsive">
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% recentOrders.forEach(order => { %>
+
+                        <tr>
+                            <td><%= order._id %></td>
+
+                            <td>
+                                <%= order.user ? order.user.name : 'Customer unavailable' %>
+                            </td>
+
+                            <td>
+                                ₦<%= Number(order.totalAmount).toLocaleString('en-NG') %>
+                            </td>
+
+                            <td><%= order.orderStatus %></td>
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <h5 class="mb-3">Recently Added Products</h5>
+
+        <div class="table-responsive">
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Merchant</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% recentProducts.forEach(product => { %>
+
+                        <tr>
+                            <td><%= product.name %></td>
+
+                            <td>
+                                <%= product.merchant ? product.merchant.storeName : 'Unavailable' %>
+                            </td>
+
+                            <td>
+                                ₦<%= Number(product.price).toLocaleString('en-NG') %>
+                            </td>
+
+                            <td><%= product.category %></td>
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>

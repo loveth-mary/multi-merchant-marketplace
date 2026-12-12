@@ -1,0 +1,237 @@
+<div class="container py-5">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">Account Settings</h2>
+
+        <p class="text-muted">
+            Manage your account security and store availability.
+        </p>
+
+    </div>
+
+
+    <!-- Change Email -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                Change Email Address
+            </h5>
+
+            <form action="/merchant/settings/email" method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Current Email
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        value="<%= user.email %>"
+                        disabled
+                    >
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        New Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Current Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="currentPassword"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+
+                <button class="btn btn-dark">
+                    Update Email
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Change Password -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                Change Password
+            </h5>
+
+            <form action="/merchant/settings/password" method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Current Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="currentPassword"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="newPassword"
+                        class="form-control"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="confirmPassword"
+                        class="form-control"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <button class="btn btn-dark">
+                    Update Password
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Store Availability -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-2">
+                Store Availability
+            </h5>
+
+            <p class="text-muted">
+                Control whether customers can browse and purchase products from your store.
+            </p>
+
+
+            <div class="mb-3">
+
+                <strong>Current Store Status:</strong>
+
+                <% if (merchant.isActive) { %>
+
+                    <span class="badge bg-success ms-2">
+                        Active
+                    </span>
+
+                <% } else { %>
+
+                    <span class="badge bg-secondary ms-2">
+                        Inactive
+                    </span>
+
+                <% } %>
+
+            </div>
+
+
+            <form
+                action="/merchant/settings/store-availability"
+                method="POST"
+            >
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Store Status
+                    </label>
+
+                    <select
+                        name="isActive"
+                        class="form-select"
+                        required
+                    >
+
+                        <option
+                            value="true"
+                            <%= merchant.isActive ? 'selected' : '' %>
+                        >
+                            Active
+                        </option>
+
+                        <option
+                            value="false"
+                            <%= !merchant.isActive ? 'selected' : '' %>
+                        >
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button class="btn btn-dark">
+                    Update Store Status
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

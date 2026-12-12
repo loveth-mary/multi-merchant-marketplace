@@ -1,0 +1,108 @@
+<div class="container py-5">
+
+    <!-- Merchant Store Information -->
+    <div class="mb-5">
+
+        <!-- Store Logo and Name -->
+        <div class="d-flex align-items-center gap-3 mb-3">
+
+            <% if (merchant.logo) { %>
+
+                <img
+                    src="<%= merchant.logo %>"
+                    alt="<%= merchant.storeName %> logo"
+                    class="merchant-logo public-store-logo"
+                >
+
+            <% } else { %>
+
+                <div class="merchant-logo-fallback public-store-logo-fallback">
+                    <%= merchant.storeName.charAt(0).toUpperCase() %>
+                </div>
+
+            <% } %>
+
+            <h1 class="fw-bold mb-0">
+                <%= merchant.storeName %>
+            </h1>
+
+        </div>
+
+        <p class="text-muted">
+            <%= merchant.description || 'Welcome to our store.' %>
+        </p>
+
+        <% if (merchant.phone) { %>
+            <p>
+                <strong>Contact:</strong> <%= merchant.phone %>
+            </p>
+        <% } %>
+
+    </div>
+
+
+    <!-- Store Products -->
+    <h2 class="fw-bold mb-4">Products from this Store</h2>
+
+    <% if (products.length === 0) { %>
+
+        <div class="text-center py-5">
+            <p class="text-muted">This store has no products available yet.</p>
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <% products.forEach(product => { %>
+
+                <div class="col-md-4 col-lg-3">
+
+                    <div class="card h-100">
+
+                        <% if (product.images && product.images.length > 0) { %>
+                            <img
+                                src="<%= product.images[0] %>"
+                                class="card-img-top"
+                                alt="<%= product.name %>"
+                                style="height: 200px; object-fit: cover;"
+                            >
+                        <% } %>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title">
+                                <%= product.name %>
+                            </h5>
+
+                            <p class="text-muted">
+                                <%= product.category %>
+                            </p>
+
+                            <p class="fw-bold">
+                                ₦<%= Number(product.price).toLocaleString() %>
+                            </p>
+
+                            <p class="small text-muted">
+                                <%= product.stock > 0 ? 'In Stock' : 'Out of Stock' %>
+                            </p>
+
+                            <a
+                                href="/products/<%= product._id %>"
+                                class="btn btn-dark mt-auto"
+                            >
+                                View Product
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>

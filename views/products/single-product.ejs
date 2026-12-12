@@ -1,0 +1,170 @@
+<div class="container py-5"><div class="row g-5">
+
+
+    <!-- Product Image -->
+    <div class="col-md-6">
+
+        <% if (product.images && product.images.length > 0) { %>
+
+            <img
+                src="<%= product.images[0] %>"
+                alt="<%= product.name %>"
+                class="img-fluid rounded shadow-sm w-100"
+                style="max-height: 450px; object-fit: cover;"
+            >
+
+        <% } else { %>
+
+            <div
+                class="bg-light rounded d-flex align-items-center justify-content-center"
+                style="height: 350px;"
+            >
+
+                <p class="text-muted">
+                    No product image available.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+
+    <!-- Product Information -->
+    <div class="col-md-6">
+
+        <h1 class="fw-bold mb-3">
+            <%= product.name %>
+        </h1>
+
+        <p class="text-muted">
+            <%= product.category %>
+        </p>
+
+        <h3 class="fw-bold mb-4">
+            ₦<%= Number(product.price).toLocaleString('en-NG') %>
+        </h3>
+
+        <p>
+            <%= product.description %>
+        </p>
+
+
+        <!-- Remaining Stock Calculation -->
+
+        <%
+            const alreadyInCart =
+                (typeof cartQuantities !== 'undefined' &&
+                cartQuantities[product._id.toString()])
+                    ? cartQuantities[product._id.toString()]
+                    : 0;
+
+            const remainingToAdd = Math.max(
+                0,
+                product.stock - alreadyInCart
+            );
+        %>
+
+
+        <!-- Availability Information -->
+
+        <div class="mb-4">
+
+            <strong>Availability:</strong>
+
+            <% if (product.stock < 1) { %>
+
+                <span class="badge bg-danger ms-2">
+                    OUT OF STOCK
+                </span>
+
+            <% } else if (remainingToAdd === 0) { %>
+
+                <p class="text-warning mt-2 mb-0">
+                    You've added all available stock to your basket.
+                </p>
+
+            <% } else { %>
+
+                <span class="badge bg-success ms-2">
+                    In Stock
+                </span>
+
+                <p class="text-success mt-2 mb-0">
+
+                    <strong><%= remainingToAdd %></strong>
+                    available to add
+
+                </p>
+
+            <% } %>
+
+        </div>
+
+
+        <!-- Add to Cart -->
+
+        <form
+            action="/cart/add/<%= product._id %>"
+            method="POST"
+            class="mb-4"
+        >
+
+            <input
+                type="hidden"
+                name="returnTo"
+                value="/merchant/store/<%= product.merchant._id %>"
+            >
+
+            <button
+                type="submit"
+                class="btn btn-dark btn-lg w-100"
+                <%= remainingToAdd < 1 ? 'disabled' : '' %>
+            >
+
+                <%= product.stock < 1
+                    ? 'Out of Stock'
+                    : remainingToAdd === 0
+                        ? 'Maximum Quantity Added'
+                        : '🛒 Add to Cart' %>
+
+            </button>
+
+        </form>
+
+
+        <hr>
+
+
+        <!-- Merchant Information -->
+
+        <h5 class="fw-bold">
+            Sold by
+        </h5>
+
+        <p>
+            <%= product.merchant.storeName %>
+        </p>
+
+        <a
+            href="/merchant/store/<%= product.merchant._id %>"
+            class="btn btn-outline-dark"
+        >
+            Visit Store
+        </a>
+
+
+        <div class="mt-4">
+
+            <a href="/products" class="text-decoration-none">
+                ← Back to Products
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>

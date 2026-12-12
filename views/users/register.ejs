@@ -1,0 +1,189 @@
+<section class="mb-4 text-center">
+    <h1 class="fw-bold">Create Your Account</h1>
+    <p class="text-muted">Join our marketplace today.</p>
+</section>
+
+<div class="row justify-content-center mb-5">
+    <div class="col-md-7 col-lg-6">
+
+        <div class="card shadow-sm p-4">
+
+            <!-- Account Type Selection -->
+            <div id="accountSelection">
+
+                <h5 class="text-center mb-4">
+                    How would you like to register?
+                </h5>
+
+                <button type="button" id="customerOption"
+                    class="btn btn-outline-dark w-100 mb-3">
+                    Register as a Customer
+                </button>
+
+                <button type="button" id="merchantOption"
+                    class="btn btn-outline-primary w-100">
+                    Register as a Merchant
+                </button>
+
+            </div>
+
+
+            <!-- Customer Registration Form -->
+            <div id="customerForm" class="registration-panel">
+
+                <h4 class="fw-bold text-center mb-4">
+                    Customer Registration
+                </h4>
+
+                <form action="/users/register" method="POST">
+
+                    <input type="hidden" name="role" value="customer">
+
+                    <div class="mb-3">
+                        <label for="customerName" class="form-label">
+                            Full Name
+                        </label>
+                        <input type="text" id="customerName"
+                            name="name" class="form-control"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="customerEmail" class="form-label">
+                            Personal Email
+                        </label>
+                        <input type="email" id="customerEmail"
+                            name="email" class="form-control"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="customerPassword" class="form-label">
+                            Password
+                        </label>
+                        <input type="password" id="customerPassword"
+                            name="password" class="form-control"
+                            minlength="6" placeholder="Create a password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100">
+                        Create Customer Account
+                    </button>
+
+                </form>
+
+                <button type="button" class="btn btn-link w-100 mt-3 backButton">
+                    Choose another account type
+                </button>
+
+            </div>
+
+
+            <!-- Merchant Registration Form -->
+            <div id="merchantForm" class="registration-panel">
+
+                <h4 class="fw-bold text-center mb-4">
+                    Merchant Registration
+                </h4>
+
+                <form action="/users/register" method="POST">
+
+                    <input type="hidden" name="role" value="merchant">
+
+                    <h5 class="mb-3">Personal Information</h5>
+
+                    <div class="mb-3">
+                        <label for="merchantName" class="form-label">
+                            Full Name
+                        </label>
+                        <input type="text" id="merchantName"
+                            name="name" class="form-control"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="merchantEmail" class="form-label">
+                            Personal Email
+                        </label>
+                        <input type="email" id="merchantEmail"
+                            name="email" class="form-control"
+                            placeholder="Enter your personal email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="merchantPassword" class="form-label">
+                            Password
+                        </label>
+                        <input type="password" id="merchantPassword"
+                            name="password" class="form-control"
+                            minlength="6" placeholder="Create a password"
+                            required>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="mb-3">Business Information</h5>
+
+                    <div class="mb-3">
+                        <label for="storeName" class="form-label">
+                            Store Name
+                        </label>
+                        <input type="text" id="storeName"
+                            name="storeName" class="form-control"
+                            placeholder="Enter your store name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">
+                            Store Description
+                        </label>
+                        <textarea id="description" name="description"
+                            class="form-control" rows="3"
+                            placeholder="Tell customers about your store"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactEmail" class="form-label">
+                            Business Email
+                        </label>
+                        <input type="email" id="contactEmail"
+                            name="contactEmail" class="form-control"
+                            placeholder="Enter your business email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">
+                            Business Phone Number
+                        </label>
+                        <input type="tel" id="phone"
+                            name="phone" class="form-control"
+                            placeholder="Enter your business phone number"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Create Merchant Account
+                    </button>
+
+                </form>
+
+                <button type="button" class="btn btn-link w-100 mt-3 backButton">
+                    Choose another account type
+                </button>
+
+            </div>
+
+
+            <p class="text-center mt-4 mb-0">
+                Already have an account?
+                <a href="/users/login">Login here</a>
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+<script src="/javascripts/register.js"></script>
