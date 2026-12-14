@@ -26,6 +26,8 @@ const cartLocals = require('./middleware/cart-locals');
 
 const app = express();
 
+app.set('trust proxy', 1);
+
 connectDB();
 
 app.set('views', path.join(__dirname, 'views'));
