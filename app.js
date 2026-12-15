@@ -21,8 +21,8 @@ const usersRouter = require('./routes/users');
 const merchantRouter = require('./routes/merchant');
 const cartRouter = require('./routes/cart');
 const adminRouter = require('./routes/admin');
-
 const cartLocals = require('./middleware/cart-locals');
+const footerRouter = require('./routes/footer');
 
 const app = express();
 
@@ -101,6 +101,7 @@ app.use('/products', productRouter);
 app.use('/users', usersRouter);
 app.use('/merchant', merchantRouter);
 app.use('/cart', cartRouter);
+app.use('/info', footerRouter);
 
 app.use((req, res, next) => {
 

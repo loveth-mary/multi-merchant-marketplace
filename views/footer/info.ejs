@@ -1,0 +1,86 @@
+<div class="info-page-container">
+
+    <div class="info-page-header">
+
+        <h1><%= page.heading %></h1>
+
+        <p>
+            <%= page.intro %>
+        </p>
+
+    </div>
+
+    <div class="info-page-content">
+
+        <% page.sections.forEach(section => { %>
+
+            <section class="info-content-section">
+
+                <h3>
+                    <%= section.heading %>
+                </h3>
+
+                <% if (section.paragraphs) { %>
+
+                    <% section.paragraphs.forEach(paragraph => { %>
+
+                        <p>
+                            <%= paragraph %>
+                        </p>
+
+                    <% }) %>
+
+                <% } %>
+
+                <% if (section.list) { %>
+
+                    <ul>
+
+                        <% section.list.forEach(item => { %>
+
+                            <li>
+                                <%= item %>
+                            </li>
+
+                        <% }) %>
+
+                    </ul>
+
+                <% } %>
+
+                <% if (section.links) { %>
+
+                    <div class="info-page-links">
+
+                        <% section.links.forEach(link => { %>
+
+                            <a href="<%= link.url %>"
+                               <% if (link.url.startsWith('https://')) { %>
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                               <% } %>
+                            >
+                                <%= link.text %>
+                            </a>
+
+                        <% }) %>
+
+                    </div>
+
+                <% } %>
+
+            </section>
+
+        <% }) %>
+
+    </div>
+
+    <div class="info-page-back">
+
+        <a href="/" class="btn btn-primary">
+            Back to Marketplace
+        </a>
+
+    </div>
+
+</div>

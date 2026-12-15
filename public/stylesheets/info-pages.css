@@ -1,0 +1,128 @@
+/* INFORMATION PAGES */
+
+.info-page-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 15px;
+}
+
+/* Page heading */
+
+.info-page-header {
+    background: linear-gradient(135deg, #174ea6, #2878d0);
+    color: #ffffff;
+    padding: 55px 40px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.info-page-header h1 {
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.info-page-header p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Content area */
+
+.info-page-content {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+}
+
+.info-content-section {
+    margin-bottom: 35px;
+}
+
+.info-content-section:last-child {
+    margin-bottom: 0;
+}
+
+.info-content-section h3 {
+    color: #174ea6;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.info-content-section p,
+.info-content-section li {
+    color: #555f70;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.info-content-section ul {
+    padding-left: 22px;
+}
+
+.info-content-section li {
+    margin-bottom: 8px;
+}
+
+/* Links */
+
+.info-page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.info-page-links a {
+    display: inline-block;
+    background: #f0f5ff;
+    color: #174ea6;
+    padding: 10px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.info-page-links a:hover {
+    background: #174ea6;
+    color: #ffffff;
+}
+
+/* Back button */
+
+.info-page-back {
+    margin-top: 30px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .info-page-container {
+        margin: 30px auto;
+    }
+
+    .info-page-header {
+        padding: 35px 22px;
+        border-radius: 13px;
+    }
+
+    .info-page-header h1 {
+        font-size: 27px;
+    }
+
+    .info-page-content {
+        padding: 23px 18px;
+    }
+
+    .info-content-section h3 {
+        font-size: 19px;
+    }
+
+}
