@@ -16,31 +16,48 @@
 
 <!-- Categories Section -->
 <section class="mb-5">
-    <h2 class="mb-4">Explore Categories</h2>
+    <h2 class="mb-4">Explore Categories</h2><% if (categories.length === 0) { %>
 
-    <div class="row g-4">
+    <div class="alert alert-info">
+            No categories available at the moment.
+    </div>
 
-        <div class="col-md-3">
-            <a href="/products?category=Electronics"
-                class="text-decoration-none text-dark">
-                <div class="card h-100 text-center p-3">
-                    <h5>Electronics</h5>
-                    <p>Discover electronic gadgets.</p>
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <% categories.forEach(category => { %>
+
+                <div class="col-6 col-md-3">
+
+                    <a
+                        href="/products?category=<%= encodeURIComponent(category.name) %>"
+                        class="text-decoration-none text-dark"
+                    >
+
+                        <div class="card h-100 text-center p-3 shadow-sm">
+
+                            <h5 class="fw-bold">
+                                <%= category.name %>
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                <%= category.description || 'Explore our products.' %>
+                            </p>
+
+                        </div>
+
+                    </a>
+
                 </div>
-            </a>
+
+            <% }) %>
+
         </div>
 
-        <div class="col-md-3">
-            <a href="/products?category=Fashion"
-                class="text-decoration-none text-dark">
-                <div class="card h-100 text-center p-3">
-                    <h5>Fashion</h5>
-                    <p>Explore clothing and accessories.</p>
-                </div>
-            </a>
-        </div>
+    <% } %>
 
-    </section>
+</section>
 
 <!-- Featured Products Section -->
 <section class="mb-5">
