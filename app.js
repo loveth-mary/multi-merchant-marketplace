@@ -23,6 +23,7 @@ const cartRouter = require('./routes/cart');
 const adminRouter = require('./routes/admin');
 const cartLocals = require('./middleware/cart-locals');
 const footerRouter = require('./routes/footer');
+const adminPasswordResetRoutes = require('./routes/admin-password-reset');
 
 const app = express();
 
@@ -95,6 +96,7 @@ app.use(expressLayouts);
 app.set('layout', 'layouts/main');
 
 // Application routes
+app.use('/admin/password-reset', adminPasswordResetRoutes);
 app.use('/admin', adminRouter);
 app.use('/', indexRouter);
 app.use('/products', productRouter);

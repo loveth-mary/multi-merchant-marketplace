@@ -143,7 +143,9 @@ exports.getLoginPage = (req, res) => {
 
         title: 'Login to Your Account',
 
-        returnTo: req.session.returnTo || ''
+        returnTo: req.session.returnTo || '',
+
+        error: null
 
     });
 
@@ -155,20 +157,32 @@ exports.loginUser = async (req, res, next) => {
 
     try {
 
-        const { email, password } = req.body;
+        const email = req.body.email
+            ? req.body.email.trim().toLowerCase()
+            : '';
+
+        const password = req.body.password || '';
 
         const user = await User.findOne({
 
-            email: email.trim().toLowerCase(),
+            email,
 
             isActive: true
 
         });
 
         if (!user) {
-            return res.status(401).send(
-                'Invalid email or password.'
-            );
+
+            return res.status(401).render('users/login', {
+
+                title: 'Login to Your Account',
+
+                returnTo: req.session.returnTo || '',
+
+                error: 'Invalid email or password. If you have forgotten your password, please contact the administrator for assistance.'
+
+            });
+
         }
 
         const passwordMatch = await bcrypt.compare(
@@ -177,9 +191,17 @@ exports.loginUser = async (req, res, next) => {
         );
 
         if (!passwordMatch) {
-            return res.status(401).send(
-                'Invalid email or password.'
-            );
+
+            return res.status(401).render('users/login', {
+
+                title: 'Login to Your Account',
+
+                returnTo: req.session.returnTo || '',
+
+                error: 'Invalid email or password. If you have forgotten your password, please contact the administrator for assistance.'
+
+            });
+
         }
 
 
