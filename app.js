@@ -47,7 +47,7 @@ app.use(helmet({
             defaultSrc: ["'self'"],
             scriptSrc: ["'self'", "https://cdn.jsdelivr.net"],
             styleSrc: ["'self'", "https://cdn.jsdelivr.net"],
-            imgSrc: ["'self'", "data:"],
+            imgSrc: ["'self'", "data:", "https://res.cloudinary.com"],
             fontSrc: ["'self'", "https://cdn.jsdelivr.net", "data:"]
         }
     }
